@@ -2,6 +2,7 @@
 *.nb linguist-detectable=false
 *.wl linguist-detectable=false
 *.m linguist-detectable=false
+*.ma linguist-detectable=false
 
 # Ignore XML and XML-based formats
 *.xml linguist-detectable=false
