@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>lapply</title><link rel="stylesheet" type="text/css" href="docbook.css" /><meta name="generator" content="DocBook XSL Stylesheets V1.78.1" /><link rel="home" href="index.html" title="Matita V0.5.9 User Manual (rev. 0.5.9 )" /><link rel="up" href="sec_tactics.html" title="Chapter 7. Tactics" /><link rel="prev" href="tac_inversion.html" title="inversion" /><link rel="next" href="tac_left.html" title="left" /></head><body><a xmlns="" href="../../../"><div class="matita_logo"><img src="figures/matita.png" alt="Tiny Matita logo" /><span>Matita Home</span></div></a><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">lapply</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="tac_inversion.html">Prev</a> </td><th width="60%" align="center">Chapter 7. Tactics</th><td width="20%" align="right"> <a accesskey="n" href="tac_left.html">Next</a></td></tr></table><hr /></div><div class="sect1"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="tac_lapply"></a>lapply</h2></div></div></div><p><strong class="userinput"><code>
+     lapply linear depth=d t 
+     to t<sub>1</sub>, ..., t<sub>n</sub> as H
+    </code></strong></p><p>
+      </p><div class="variablelist"><dl class="variablelist"><dt><span class="term">Synopsis:</span></dt><dd><p>
+	     <span class="bold"><strong>lapply</strong></span> 
+	     [<span class="bold"><strong>linear</strong></span>]
+	     [<span class="bold"><strong>depth=</strong></span><span class="emphasis"><em><a class="link" href="sec_terms.html#grammar.nat">nat</a></em></span>] 
+	     <span class="emphasis"><em><a class="link" href="sec_terms.html#grammar.sterm">sterm</a></em></span> 
+	     [<span class="bold"><strong>to</strong></span>
+	      <span class="emphasis"><em><a class="link" href="sec_terms.html#grammar.sterm">sterm</a></em></span>
+	      [<span class="bold"><strong>,</strong></span><span class="emphasis"><em><a class="link" href="sec_terms.html#grammar.sterm">sterm</a></em></span>…]
+	     ] 
+	     [<span class="bold"><strong>as</strong></span> <span class="emphasis"><em><a class="link" href="sec_terms.html#grammar.id">id</a></em></span>]
+	    </p></dd><dt><span class="term">Pre-conditions:</span></dt><dd><p>
+	     <span class="command"><strong>t</strong></span> must have at least <span class="command"><strong>d</strong></span>
+	     independent premises and <span class="command"><strong>n</strong></span> must not be
+	     greater than <span class="command"><strong>d</strong></span>.
+	    </p></dd><dt><span class="term">Action:</span></dt><dd><p>
+	     Invokes <span class="command"><strong>letin H ≝ (t ? ... ?)</strong></span>
+	     with enough <span class="command"><strong>?</strong></span>'s to reach the 
+	     <span class="command"><strong>d</strong></span>-th independent premise of
+	     <span class="command"><strong>t</strong></span>
+	     (<span class="command"><strong>d</strong></span> is maximum if unspecified).	     
+	     Then istantiates (by <span class="command"><strong>apply</strong></span>) with
+	     t<sub>1</sub>, ..., t<sub>n</sub>
+	     the <span class="command"><strong>?</strong></span>'s corresponding to the first 
+	     <span class="command"><strong>n</strong></span> independent premises of
+	     <span class="command"><strong>t</strong></span>.
+	     Usually the other <span class="command"><strong>?</strong></span>'s preceding the 
+	     <span class="command"><strong>n</strong></span>-th independent premise of
+	     <span class="command"><strong>t</strong></span> are istantiated as a consequence.
+	     If the <span class="command"><strong>linear</strong></span> flag is specified and if 
+	     <span class="command"><strong>t, t<sub>1</sub>, ..., t<sub>n</sub></strong></span>
+	     are (applications of) premises in the current context, they are
+             <span class="command"><strong>clear</strong></span>ed. 
+	    </p></dd><dt><span class="term">New sequents to prove:</span></dt><dd><p>
+	     The ones opened by the tactics <span class="command"><strong>lapply</strong></span> invokes.
+	    </p></dd></dl></div><p>
+    </p></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="tac_inversion.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="sec_tactics.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="tac_left.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">inversion </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> left</td></tr></table></div></body></html>

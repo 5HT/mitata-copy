@@ -1,0 +1,29 @@
+algebra/bool.ma logic/equality.ma
+algebra/abelian_magmas.ma algebra/magmas.ma
+logic/destruct_bb.ma logic/equality.ma
+datatypes/bool.ma logic/pts.ma
+logic/equality.ma logic/connectives.ma properties/relations.ma
+sets/partitions.ma datatypes/pairs.ma nat/compare.ma nat/minus.ma nat/plus.ma sets/sets.ma
+logic/cprop.ma hints_declaration.ma sets/setoids1.ma
+topology/igft.ma logic/equality.ma sets/sets.ma
+nat/minus.ma nat/order.ma
+algebra/magmas.ma sets/sets.ma
+hints_declaration.ma logic/pts.ma
+properties/relations1.ma logic/pts.ma
+algebra/unital_magmas.ma algebra/magmas.ma
+nat/compare.ma datatypes/bool.ma nat/order.ma
+logic/connectives.ma logic/pts.ma
+nat/nat.ma hints_declaration.ma logic/equality.ma sets/setoids.ma
+topology/igft-setoid.ma sets/sets.ma
+sets/sets.ma hints_declaration.ma logic/connectives.ma logic/cprop.ma properties/relations1.ma sets/setoids1.ma
+logic/pts.ma 
+nat/order.ma nat/nat.ma sets/sets.ma
+nat/plus.ma algebra/abelian_magmas.ma algebra/unital_magmas.ma nat/big_ops.ma
+datatypes/pairs.ma logic/pts.ma
+topology/cantor.ma nat/nat.ma topology/igft.ma
+sets/setoids1.ma properties/relations1.ma sets/setoids.ma
+nat/big_ops.ma algebra/magmas.ma nat/order.ma
+topology/igft2.ma topology/igft.ma
+logic/markov.ma nat/order.ma
+properties/relations.ma logic/pts.ma
+sets/setoids.ma logic/connectives.ma properties/relations.ma

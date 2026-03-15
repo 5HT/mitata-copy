@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Configuring Matita</title><link rel="stylesheet" type="text/css" href="docbook.css" /><meta name="generator" content="DocBook XSL Stylesheets V1.78.1" /><link rel="home" href="index.html" title="Matita V0.5.9 User Manual (rev. 0.5.9 )" /><link rel="up" href="sec_install.html" title="Chapter 2. Installation" /><link rel="prev" href="inst_from_src.html" title="Installing from sources" /><link rel="next" href="sec_gettingstarted.html" title="Chapter 3. Getting started" /></head><body><a xmlns="" href="../../../"><div class="matita_logo"><img src="figures/matita.png" alt="Tiny Matita logo" /><span>Matita Home</span></div></a><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Configuring Matita</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="inst_from_src.html">Prev</a> </td><th width="60%" align="center">Chapter 2. Installation</th><td width="20%" align="right"> <a accesskey="n" href="sec_gettingstarted.html">Next</a></td></tr></table><hr /></div><div class="sect1"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a id="matita.conf.xml"></a>Configuring Matita</h2></div></div></div><p>
+	    The configuration file is divided in four sections. The user and
+	    matita ones are self explicative and does not need user
+	    intervention. Here we report a sample snippet for these two
+	    sections. The remaining db and getter sections will be explained in
+	    details later.
+	   </p><pre class="programlisting">
+
+  &lt;section name="user"&gt;
+    &lt;key name="home"&gt;$(HOME)&lt;/key&gt;
+    &lt;key name="name"&gt;$(USER)&lt;/key&gt;
+  &lt;/section&gt;
+  &lt;section name="matita"&gt;
+    &lt;key name="basedir"&gt;$(user.home)/.matita&lt;/key&gt;
+    &lt;key name="rt_base_dir"&gt;/usr/share/matita/&lt;/key&gt;
+    &lt;key name="owner"&gt;$(user.name)&lt;/key&gt;
+  &lt;/section&gt;
+</pre><p>
+    </p><p>
+	   Matita needs to store/fetch data and metadata. Data is essentially
+	   composed of XML files, metadata is a set of tuples for a relational
+	   model. Data and metadata can produced by the user or be already
+	   available. Both kind of data/metadata can be local and/or remote.
+   </p><p>
+	   The db section tells Matita where to store and retrieve metadata,
+	   while the getter section describes where XML files have to be
+	   found. The following picture describes the suggested configuration.
+	   Dashed arrows are determined by the configuration file.
+   </p><div class="figure"><a id="idp68778624"></a><p class="title"><strong>Figure 2.9. Configuring the Databases</strong></p><div class="figure-contents"><div class="mediaobject"><img src="figures/database.png" alt="How to configure the databases." /></div></div></div><br class="figure-break" /><p>The getter</p><p>
+	   Consider the following snippet and the URI
+	   <strong class="userinput"><code>cic:/matita/foo/bar.con</code></strong>. If Matita
+	   is asked to read that object it will resolve the object trough
+	   the getter. Since the first two entries are equally specific
+	   (longest match rule applies) first the path
+	   <strong class="userinput"><code>file://$(matita.rt_base_dir)/xml/standard-library/foo/bar.con</code></strong>
+	   and then <strong class="userinput"><code>file://$(user.home)/.matita/xml/matita/foo/bar.con</code></strong>
+	   are inspected.
+	   </p><pre class="programlisting">
+
+  &lt;section name="getter"&gt;
+    &lt;key name="cache_dir"&gt;$(user.home)/.matita/getter/cache&lt;/key&gt;
+    &lt;key name="prefix"&gt;
+      cic:/matita/
+      file://$(matita.rt_base_dir)/xml/standard-library/
+      ro
+    &lt;/key&gt;
+    &lt;key name="prefix"&gt;
+      cic:/matita/
+      file://$(user.home)/.matita/xml/matita/
+    &lt;/key&gt;
+    &lt;key name="prefix"&gt;
+      cic:/Coq/
+      http://mowgli.cs.unibo.it/xml/
+      legacy
+    &lt;/key&gt;
+  &lt;/section&gt;
+	
+	</pre><p> 
+	if the same URI has to be written, the former prefix is skipped
+	since it is marked as readonly (<strong class="userinput"><code>ro</code></strong>).
+	Objects resolved using the third prefix are readonly too, and are
+	retrieved using the network. There is no limit to the number of
+	prefixes the user can define. The distinction between prefixes marked
+	as readonly and legacy is that, legacy ones are really read only, while
+	the ones marked with <strong class="userinput"><code>ro</code></strong> are considered for
+	writing when Matita is started in system mode (used to publish user
+	developments in the library space).
+   </p><p>The db</p><p>
+	   The database subsystem has three fron ends: library, user and
+	   legacy.  The latter is the only optional one. Every query is done on
+	   every frontend, making the duplicate free union of the results.
+	   The user front end kepps metadata produced by the user, and is thus
+	   heavily accessed in read/write mode, while the library and legacy
+	   fron ends are read only. Every front end can be connected to
+	   backend, the storage actually. 
+	   Consider the following snippet.
+	   </p><pre class="programlisting">
+
+  &lt;section name="db"&gt;
+    &lt;key name="metadata"&gt;mysql://mowgli.cs.unibo.it matita helm none legacy&lt;/key&gt;
+    &lt;key name="metadata"&gt;file://$(matita.rt_base_dir) metadata.db helm helm library&lt;/key&gt;
+    &lt;key name="metadata"&gt;file://$(matita.basedir) user.db helm helm user&lt;/key&gt;
+  &lt;/section&gt;
+	
+	</pre><p> 
+	Here the usr database is a file (thus locally accessed trough the
+	Sqlite library) placed in the user's home directory. The library one is
+	placed in the Matita runtime directory. The legacy fron end is
+	connected to a remote <span class="application"> <a class="ulink" href="http://www.mysql.com" target="_top">MySQL</a> </span> based storage. Every metadata key 
+	takes a path to the storage, the name of the database, the user name,
+	a password (or <strong class="userinput"><code>none</code></strong>) and the name of the front 
+	end to which it is attached.
+   </p></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="inst_from_src.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="sec_install.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="sec_gettingstarted.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Installing from sources </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Chapter 3. Getting started</td></tr></table></div></body></html>

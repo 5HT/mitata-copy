@@ -1,0 +1,63 @@
+# Ignore Mathematica
+*.nb linguist-detectable=false
+*.wl linguist-detectable=false
+*.m linguist-detectable=false
+
+# Ignore XML and XML-based formats
+*.xml linguist-detectable=false
+*.xsd linguist-detectable=false
+*.xsl linguist-detectable=false
+*.xslt linguist-detectable=false
+*.dtd linguist-detectable=false
+
+# Glade
+*.glade linguist-detectable=false
+
+# Shell
+*.sh linguist-detectable=false
+
+# Make
+Makefile linguist-detectable=false
+*.mk linguist-detectable=false
+
+# HTML / SVG / CSS / JS
+*.html linguist-detectable=false
+*.htm linguist-detectable=false
+*.svg linguist-detectable=false
+*.css linguist-detectable=false
+*.js linguist-detectable=false
+
+# TeX
+*.tex linguist-detectable=false
+*.sty linguist-detectable=false
+
+# C
+*.c linguist-detectable=false
+*.h linguist-detectable=false
+
+# PHP
+*.php linguist-detectable=false
+
+# awk
+*.awk linguist-detectable=false
+
+# Lua
+*.lua linguist-detectable=false
+
+# Perl
+*.pl linguist-detectable=false
+*.pm linguist-detectable=false
+
+# SQL
+*.sql linguist-detectable=false
+
+# YAML
+*.yaml linguist-detectable=false
+*.yml linguist-detectable=false
+
+# diff / patch
+*.diff linguist-detectable=false
+*.patch linguist-detectable=false
+
+# sed
+*.sed linguist-detectable=false
